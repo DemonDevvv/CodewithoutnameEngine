@@ -1077,7 +1077,7 @@ class PlayState extends MusicBeatState
 			if (item == null) continue;
 			if (item is FlxSprite) cast(item, FlxSprite).shader = null;
 			if (item is FlxTypedGroup)
-				for (member in cast(item, FlxTypedGroup<FlxBasic>).members)
+				for (member in cast(item, FlxTypedGroup<Dynamic>).members)
 					if (member != null) pending.push(member);
 		}
 	}
