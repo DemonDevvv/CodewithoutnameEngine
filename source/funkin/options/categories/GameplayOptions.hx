@@ -12,6 +12,11 @@ class GameplayOptions extends TreeMenuScreen {
 
 		add(new Checkbox(getNameID('downscroll'), getDescID('downscroll'), 'downscroll'));
 		add(new Checkbox(getNameID('ghostTapping'), getDescID('ghostTapping'), 'ghostTapping'));
+		add(new Checkbox(getNameID('psychInput'), getDescID('psychInput'), 'psychInput'));
+		add(new NumOption(getNameID('releaseGraceMs'), getDescID('releaseGraceMs'), 0, 500, 1, 'releaseGraceMs'));
+		add(new Checkbox(getNameID('botplay'), getDescID('botplay'), 'botplay'));
+		add(new Checkbox(getNameID('practiceMode'), getDescID('practiceMode'), 'practiceMode'));
+		add(new NumOption(getNameID('playbackRate'), getDescID('playbackRate'), 0.5, 2, 0.05, 'playbackRate'));
 		if (Flags.ALLOW_CENTERED_FIELDS)
 			add(new Checkbox(getNameID('centeredFields'), getDescID('centeredFields'), 'centeredFields'));
 		add(new Checkbox(getNameID('naughtyness'), getDescID('naughtyness'), 'naughtyness'));

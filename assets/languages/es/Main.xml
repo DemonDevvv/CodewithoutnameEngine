@@ -2,6 +2,21 @@
 <language>
 	<group name="PlayState">
 		<str id="game.score">Puntaje:{0}</str>
+		<str id="game.missesCount">Fallos: {0}</str>
+		<str id="game.comboBreakCount">Cortes de combo: {0}</str>
+		<str id="game.results.title">RESULTADOS DE LA CANCIÓN</str>
+		<str id="game.results.song">Canción: {0}</str>
+		<str id="game.results.difficulty">Dificultad: {0}</str>
+		<str id="game.results.score">Puntuación: {0}</str>
+		<str id="game.results.accuracy">Precisión: {0}</str>
+		<str id="game.results.rank">Rango: {0}</str>
+		<str id="game.results.maxCombo">Combo máximo: {0}</str>
+		<str id="game.results.meanMs">Media MS: {0}</str>
+		<str id="game.results.continue">Pulsa ENTER para continuar</str>
+		<str id="game.sickCount">Sick: {0}</str>
+		<str id="game.goodCount">Good: {0}</str>
+		<str id="game.badCount">Bad: {0}</str>
+		<str id="game.shitCount">Shit: {0}</str>
 		<str id="game.accuracy">Precisión:{0} - {1}</str>
 	</group>
 
@@ -12,6 +27,7 @@
 
 	<group name="Freeplay">
 		<str id="freeplay.score">MEJOR PUNTAJE:{0}</str>
+		<str id="freeplay.replays">REPETICIONES [R]</str>
 		<str id="freeplay.opponentMode">Modo Oponente</str>
 		<str id="freeplay.coopMode">Modo Co-Op</str>
 		<str id="freeplay.coopModeSwitched">Modo Co-Op (Invertido)</str>
@@ -21,6 +37,10 @@
 		<group name="PauseOptions">
 			<str id="pause.resume">Continuar</str>
 			<str id="pause.restartSong">Reiniciar Canción</str>
+			<str id="pause.botplay">Botplay: {0}</str>
+			<str id="pause.practiceMode">Modo práctica: {0}</str>
+			<str id="pause.playbackRate">Velocidad: {0}x</str>
+			<str id="pause.skipTime">Saltar tiempo: {0}s</str>
 			<str id="pause.changeControls">Cambiar Controles</str>
 			<str id="pause.changeOptions">Cambiar Opciones</str>
 			<str id="pause.exitToMenu">Volver al menú</str>

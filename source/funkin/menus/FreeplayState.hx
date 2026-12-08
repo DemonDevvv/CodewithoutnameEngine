@@ -70,6 +70,7 @@ class FreeplayState extends MusicBeatState
 	 * Text containing the current coop/opponent mode ([KEYBINDS] Co-Op mode)
 	 */
 	public var coopText:FlxText;
+	public var replayHint:FlxText;
 
 	/**
 	 * Currently lerped score. Is updated to go towards `intendedScore`.
@@ -201,6 +202,9 @@ class FreeplayState extends MusicBeatState
 		coopText = new FlxText(diffText.x, diffText.y + diffText.height + 2, 0, "", 24);
 		coopText.font = scoreText.font;
 		add(coopText);
+		replayHint = new FlxText(12, FlxG.height - 30, 260, TU.translate("freeplay.replays"), 16);
+		replayHint.scrollFactor.set();
+		add(replayHint);
 
 		add(scoreText);
 
@@ -259,6 +263,10 @@ class FreeplayState extends MusicBeatState
 
 		var selectedAnotherSong:Bool = false;
 		if (canSelect) {
+			if (FlxG.keys.justPressed.R) {
+				FlxG.switchState(new ReplayMenuState());
+				return;
+			}
 			for (basic in turboBasics) basic.update(elapsed);
 
 			changeSelection((upTurboControl.activated ? -1 : 0) + (downTurboControl.activated ? 1 : 0) - FlxG.mouse.wheel);

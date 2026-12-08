@@ -3,6 +3,7 @@
 	<group name="RPC" prefix="rpc.">
 		<str id="song">{0} ({1})</str>
 		<str id="song-paused">En Pausa - {0} ({1})</str>
+		<str id="accuracy">Precisión: {0}</str>
 
 		<str id="discordButton">Discord de Codename Engine</str>
 

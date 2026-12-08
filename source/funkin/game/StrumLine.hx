@@ -3,6 +3,7 @@ package funkin.game;
 import flixel.math.FlxPoint;
 import flixel.sound.FlxSound;
 import flixel.tweens.FlxTween;
+import flixel.util.FlxColor;
 import flixel.util.FlxSignal.FlxTypedSignal;
 import funkin.backend.chart.ChartData;
 import funkin.backend.scripting.events.note.*;
@@ -222,7 +223,43 @@ class StrumLine extends FlxTypedGroup<Strum> {
 			if (PlayState.instance != null) __updateNote_event = PlayState.instance.__updateNote_event;
 			else __updateNote_event = EventManager.get(NoteUpdateEvent);
 		}
+		completeSustainOnRelease();
 		notes.forEach(updateNote);
+	}
+
+	private function completeSustainOnRelease():Void {
+		if (!Options.psychInput || Options.releaseGraceMs <= 0 || (cpu && !ReplaySystem.playback) || opponentSide || PlayState.instance == null) return;
+
+		for (strumID in 0...members.length) {
+			var released = ReplaySystem.playback
+				? ReplaySystem.getJustReleased(ID, strumID)
+				: members[strumID] != null && members[strumID].__getJustReleased(this);
+			if (members[strumID] == null || !released) continue;
+
+			var handledParents:Array<Note> = [];
+			for (note in notes.members) {
+				if (note == null || !note.exists || !note.isSustainNote || note.strumID != strumID) continue;
+
+				var parent = note.sustainParent;
+				if (parent == null || !parent.wasGoodHit || handledParents.contains(parent)) continue;
+
+				var tail = parent.nextSustain;
+				while (tail != null && tail.nextSustain != null) tail = tail.nextSustain;
+				if (tail == null) continue;
+
+				var remainingMs = tail.strumTime + tail.sustainLength - __updateNote_songPos;
+				if (remainingMs < 0 || remainingMs > Options.releaseGraceMs) continue;
+
+				handledParents.push(parent);
+				var sustain = parent.nextSustain;
+				while (sustain != null) {
+					var next = sustain.nextSustain;
+					if (sustain.exists && !sustain.wasGoodHit)
+						PlayState.instance.goodNoteHit(this, sustain);
+					sustain = next;
+				}
+			}
+		}
 	}
 
 	var __updateNote_strum:Strum;
@@ -250,7 +287,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 				daNote.tooLate = true;
 		}
 
-		if (cpu && __updateNote_event.__autoCPUHit && !daNote.avoid && !daNote.wasGoodHit && daNote.strumTime < __updateNote_songPos) {
+		if (cpu && !(ReplaySystem.playback && !opponentSide) && __updateNote_event.__autoCPUHit && !daNote.avoid && !daNote.wasGoodHit && daNote.strumTime < __updateNote_songPos) {
 			if (PlayState.instance != null) PlayState.instance.goodNoteHit(this, daNote);
 			else __dispatchOnHit(daNote);
 		}
@@ -261,7 +298,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		}
 
 		if (daNote.tooLate) {
-			if (cpu) deleteNote(daNote);
+			if (cpu && !(ReplaySystem.playback && !opponentSide)) deleteNote(daNote);
 			else {
 				if (PlayState.instance != null) PlayState.instance.noteMiss(this, daNote);
 				else __dispatchOnMiss(daNote);
@@ -321,7 +358,7 @@ class StrumLine extends FlxTypedGroup<Strum> {
 	public function updateInput(id:Int = 0) {
 		updateNotes();
 
-		if (cpu) return;
+		if (cpu && !(ReplaySystem.playback && !opponentSide)) return;
 
 		final membersLength = members.length;
 
@@ -335,10 +372,21 @@ class StrumLine extends FlxTypedGroup<Strum> {
 			__notePerStrum = cast new haxe.ds.Vector(membersLength); // [for(_ in 0...members.length) null];
 
 		for (i in 0...membersLength) {
-			__pressed[i] = members[i].__getPressed(this);
-			__justPressed[i] = members[i].__getJustPressed(this);
-			__justReleased[i] = members[i].__getJustReleased(this);
+			if (ReplaySystem.playback && !opponentSide) {
+				__pressed[i] = ReplaySystem.getPressed(id, i);
+				__justPressed[i] = ReplaySystem.getJustPressed(id, i);
+				__justReleased[i] = ReplaySystem.getJustReleased(id, i);
+			} else {
+				__pressed[i] = members[i].__getPressed(this);
+				__justPressed[i] = members[i].__getJustPressed(this);
+				__justReleased[i] = members[i].__getJustReleased(this);
+			}
 		}
+		if (!ReplaySystem.playback && !opponentSide)
+			for (i in 0...membersLength) {
+				if (__justPressed[i]) ReplaySystem.recordInput(__updateNote_songPos, id, i, true);
+				if (__justReleased[i]) ReplaySystem.recordInput(__updateNote_songPos, id, i, false);
+			}
 
 		var event = EventManager.get(InputSystemEvent).recycle(__pressed, __justPressed, __justReleased, this, id);
 		if (PlayState.instance != null) PlayState.instance.gameAndCharsEvent("onInputUpdate", event);
@@ -471,6 +519,27 @@ class StrumLine extends FlxTypedGroup<Strum> {
 		}
 
 		babyArrow.cpu = cpu;
+		if (Options.customNoteHSV && !cpu) {
+			var hue = switch (i % 4) {
+				case 0: Options.noteLeftHue;
+				case 1: Options.noteDownHue;
+				case 2: Options.noteUpHue;
+				default: Options.noteRightHue;
+			};
+			var saturation = switch (i % 4) {
+				case 0: Options.noteLeftSaturation;
+				case 1: Options.noteDownSaturation;
+				case 2: Options.noteUpSaturation;
+				default: Options.noteRightSaturation;
+			};
+			var brightness = switch (i % 4) {
+				case 0: Options.noteLeftBrightness;
+				case 1: Options.noteDownBrightness;
+				case 2: Options.noteUpBrightness;
+				default: Options.noteRightBrightness;
+			};
+			babyArrow.color = FlxColor.fromHSB(hue, saturation, brightness);
+		}
 		babyArrow.updateHitbox();
 		babyArrow.scrollFactor.set();
 

@@ -31,6 +31,10 @@ class SplashGroup extends FlxTypedGroup<Splash> {
 
 			if (!xml.has.sprite) throw "The <splash> element requires a sprite attribute.";
 			var splash = createSplash(xml.att.sprite);
+			if (Options.forceCustomSplashSkin && Options.customSplashSkin != "") {
+				var customFrames = NoteSkinManager.loadFrames(Options.customSplashSkin, "splashes");
+				if (customFrames != null) splash.frames = customFrames;
+			}
 			setupAnims(xml, splash);
 			pregenerateSplashes(splash);
 			add(splash);

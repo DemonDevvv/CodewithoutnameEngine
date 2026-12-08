@@ -3,6 +3,7 @@ package funkin.game;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import flixel.math.FlxRect;
+import flixel.util.FlxColor;
 import funkin.backend.chart.ChartData;
 import funkin.backend.scripting.events.note.NoteCreationEvent;
 import funkin.backend.system.Conductor;
@@ -168,7 +169,9 @@ class Note extends FlxSprite
 			{
 				// case "My Custom Note Type": // hardcoding note types
 				default:
-					frames = Paths.getFrames(event.noteSprite);
+					frames = Options.forceCustomNoteSkin && Options.customNoteSkin != ""
+						? NoteSkinManager.loadFrames(Options.customNoteSkin, "noteskins")
+						: Paths.getFrames(event.noteSprite);
 
 					switch(event.strumID % 4) {
 						case 0:
@@ -196,6 +199,7 @@ class Note extends FlxSprite
 			}
 		}
 
+		applyCustomHSVColor();
 		updateHitbox();
 
 		if (isSustainNote && prevNote != null)
@@ -218,6 +222,33 @@ class Note extends FlxSprite
 			PlayState.instance.splashHandler.getSplashGroup(splash);
 			PlayState.instance.gameAndCharsEvent("onPostNoteCreation", event);
 		}
+	}
+
+	private function applyCustomHSVColor():Void {
+		if (!Options.customNoteHSV || strumLine == null || strumLine.cpu) return;
+
+		var hue:Float;
+		var saturation:Float;
+		var brightness:Float;
+		switch (strumID % 4) {
+			case 0:
+				hue = Options.noteLeftHue;
+				saturation = Options.noteLeftSaturation;
+				brightness = Options.noteLeftBrightness;
+			case 1:
+				hue = Options.noteDownHue;
+				saturation = Options.noteDownSaturation;
+				brightness = Options.noteDownBrightness;
+			case 2:
+				hue = Options.noteUpHue;
+				saturation = Options.noteUpSaturation;
+				brightness = Options.noteUpBrightness;
+			default:
+				hue = Options.noteRightHue;
+				saturation = Options.noteRightSaturation;
+				brightness = Options.noteRightBrightness;
+		}
+		color = FlxColor.fromHSB(hue, saturation, brightness);
 	}
 
 	public var lastScrollSpeed:Null<Float> = null;

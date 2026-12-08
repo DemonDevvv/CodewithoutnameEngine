@@ -87,6 +87,78 @@
 
 		<str id="colorHealthBar-name">Colored Healthbar</str>
 		<str id="colorHealthBar-desc">If unchecked, the game will use the original red/green health bar from the week 6 fnf game.</str>
+		<str id="showTimingMs-name">Show Timing Offset</str>
+		<str id="showTimingMs-desc">Show the signed millisecond timing offset beside each judged note.</str>
+		<str id="showJudgementStats-name">Live Judgement Stats</str>
+		<str id="showJudgementStats-desc">Show Sick, Good, Bad, Shit, misses, and combo breaks during gameplay.</str>
+		<str id="timeBarStyle-name">Time Bar Style</str>
+		<str id="timeBarStyle-desc">Choose what the gameplay time bar displays.</str>
+		<str id="timeBarRemaining">Time Remaining</str>
+		<str id="timeBarElapsed">Time Elapsed</str>
+		<str id="timeBarSong">Song Name</str>
+		<str id="timeBarMinimal">Minimal Opponent Color</str>
+		<str id="hudZoomEnabled-name">HUD Beat Bump</str>
+		<str id="hudZoomEnabled-desc">Add a soft zoom pulse to the HUD on beat.</str>
+		<str id="hudZoomStrength-name">HUD Bump Strength</str>
+		<str id="hudZoomStrength-desc">Set the intensity of the HUD beat pulse.</str>
+		<str id="recordReplays-name">Record Replays</str>
+		<str id="recordReplays-desc">Save gameplay input and timing to replays/ after each song.</str>
+		<str id="noteSkins-name">NoteSkins &amp; Splashes</str>
+		<str id="noteSkins-desc">Choose global note and splash atlases, or keep the current mod's defaults.</str>
+		<str id="noteColors-name">Note Colors &amp; Lane Underlay</str>
+		<str id="noteColors-desc">Customize player note colors with HSV controls and add a translucent lane background.</str>
+		<str id="performance-name">Performance</str>
+		<str id="performance-desc">Texture caching, shader controls, and memory cleanup.</str>
+		<group name="Performance" prefix="Performance.">
+			<str id="gpuCaching-name">GPU Texture Caching</str>
+			<str id="gpuCaching-desc">Keep loaded spritesheets resident in the graphics cache to reduce reload stutter; uses more VRAM.</str>
+			<str id="gpuOnlyBitmaps-name">VRAM-Only Sprites</str>
+			<str id="gpuOnlyBitmaps-desc">Keep bitmap data in video memory where supported.</str>
+			<str id="gameplayShaders-name">Gameplay Shaders</str>
+			<str id="gameplayShaders-desc">Allow shaders in gameplay. Disabling takes effect on the next song.</str>
+			<str id="disableShaders-name">Disable All Gameplay Shaders</str>
+			<str id="disableShaders-desc">Disable camera filters and sprite shaders when the next song starts.</str>
+			<str id="clearMemory-name">Clear Memory Cache</str>
+			<str id="clearMemory-desc">Clear temporary asset lookup caches and request a full garbage collection.</str>
+		</group>
+		<group name="NoteColors" prefix="NoteColors.">
+			<str id="enabled-name">Enable Custom HSV</str>
+			<str id="enabled-desc">Apply your custom HSV values to player notes and receptors.</str>
+			<str id="leftHue-name">Left Hue</str>
+			<str id="downHue-name">Down Hue</str>
+			<str id="upHue-name">Up Hue</str>
+			<str id="rightHue-name">Right Hue</str>
+			<str id="leftSaturation-name">Left Saturation</str>
+			<str id="downSaturation-name">Down Saturation</str>
+			<str id="upSaturation-name">Up Saturation</str>
+			<str id="rightSaturation-name">Right Saturation</str>
+			<str id="leftBrightness-name">Left Brightness</str>
+			<str id="downBrightness-name">Down Brightness</str>
+			<str id="upBrightness-name">Up Brightness</str>
+			<str id="rightBrightness-name">Right Brightness</str>
+			<str id="hue-desc">Set the hue from 0 to 360 degrees.</str>
+			<str id="saturation-desc">Set saturation from 0 to 1.</str>
+			<str id="brightness-desc">Set brightness from 0 to 1.</str>
+			<str id="laneUnderlay-name">Lane Underlay Opacity</str>
+			<str id="laneUnderlay-desc">Set the player lane background opacity from 0% to 100%.</str>
+		</group>
+		<group name="NoteSkins" prefix="AppearanceOptions.NoteSkins.">
+			<str id="default">Default</str>
+			<str id="forceNotes-name">Force Custom NoteSkin</str>
+			<str id="forceNotes-desc">Replace per-mod note graphics with your selected global atlas.</str>
+			<str id="noteSkin-name">NoteSkin</str>
+			<str id="noteSkin-desc">Select a matching PNG and XML atlas from assets/images/noteskins or skins/noteskins.</str>
+			<str id="forceSplashes-name">Force Custom Splash</str>
+			<str id="forceSplashes-desc">Replace per-mod splash graphics with your selected global atlas.</str>
+			<str id="splashSkin-name">Splash</str>
+			<str id="splashSkin-desc">Select a matching PNG and XML atlas from assets/images/splashes or skins/splashes.</str>
+			<str id="preview-name">Animated Preview</str>
+			<str id="preview-desc">Preview the selected four-arrow NoteSkin and splash atlas.</str>
+			<str id="previewInfo-name">NoteSkin Preview</str>
+			<str id="previewInfo-desc">The arrows and splash animate using the selected atlas.</str>
+			<str id="previewBack-name">Back</str>
+			<str id="previewBack-desc">Return to the skin selector.</str>
+		</group>
 
 		<str id="week6PixelPerfect-name">Pixel Perfect Effect</str>
 		<str id="week6PixelPerfect-desc">If checked, Week 6 or other pixel stages will have a pixel perfect effect to it enabled, aligning every pixel on the screen.</str>
@@ -138,6 +210,17 @@
 
 		<str id="ghostTapping-name">Ghost Tapping</str>
 		<str id="ghostTapping-desc">If unchecked, trying to hit any strum that have no note that can be hit will cause a miss.</str>
+
+		<str id="psychInput-name">Psych Input</str>
+		<str id="psychInput-desc">Bad and Shit judgements won't break combo, and releasing sustains near the tail will complete them automatically.</str>
+		<str id="releaseGraceMs-name">Sustain Release Grace</str>
+		<str id="releaseGraceMs-desc">Milliseconds before a sustain ends in which releasing the key will complete its remaining tail. Set to 0 to disable the grace period.</str>
+		<str id="botplay-name">Botplay by Default</str>
+		<str id="botplay-desc">Automatically play the player's notes. This can also be toggled from the pause menu.</str>
+		<str id="practiceMode-name">Practice Mode by Default</str>
+		<str id="practiceMode-desc">Prevent death when health reaches zero. This can also be toggled from the pause menu.</str>
+		<str id="playbackRate-name">Playback Rate</str>
+		<str id="playbackRate-desc">Set the default song playback speed from 0.5x to 2.0x. Adjust it in the pause menu.</str>
 
 		<str id="centeredFields-name">Centered Strumlines</str>
 		<str id="centeredFields-desc">If checked, only the playable strumlines will be visible and will be aligned horizontally to your screen. (Also known as "Middlescroll")</str>

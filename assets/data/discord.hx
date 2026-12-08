@@ -15,12 +15,17 @@ function onDiscordPresenceUpdate(e) {
 }
 
 function onPlayStateUpdate() {
-	DiscordUtil.changeSongPresence(
-		PlayState.instance.detailsText,
-		TranslationUtil.translate(PlayState.instance.paused ? 'rpc.song-paused' : 'rpc.song', [PlayState.SONG.meta.displayName, PlayState.difficulty]),
-		PlayState.instance.inst,
-		PlayState.instance.getIconRPC()
-	);
+	var accuracy = PlayState.instance.accuracy < 0 ? "-%" : Math.round(PlayState.instance.accuracy * 100) + "%";
+	var now = Date.now().getTime();
+	var songTime = PlayState.instance.inst == null ? 0 : PlayState.instance.inst.time;
+	var songLength = PlayState.instance.inst == null ? 0 : PlayState.instance.inst.length;
+	DiscordUtil.changePresenceAdvanced({
+		details: TranslationUtil.translate('rpc.accuracy', [accuracy]),
+		state: TranslationUtil.translate(PlayState.instance.paused ? 'rpc.song-paused' : 'rpc.song', [PlayState.SONG.meta.displayName, PlayState.difficulty]),
+		startTimestamp: Std.int((now - songTime) / 1000),
+		endTimestamp: Std.int((now + songLength - songTime) / 1000),
+		smallImageKey: PlayState.instance.getIconRPC()
+	});
 }
 
 function onMenuLoaded(name:String) {

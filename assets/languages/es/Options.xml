@@ -78,6 +78,78 @@
 
 		<str id="colorHealthBar-name">Colores de Barra de HP</str>
 		<str id="colorHealthBar-desc">Si lo desactivas, se usarán los colores verde y rojo, como el FNF original.</str>
+		<str id="showTimingMs-name">Mostrar desfase en ms</str>
+		<str id="showTimingMs-desc">Muestra el desfase firmado en milisegundos junto a cada juicio.</str>
+		<str id="showJudgementStats-name">Estadísticas en vivo</str>
+		<str id="showJudgementStats-desc">Muestra Sick, Good, Bad, Shit, misses y cortes de combo durante la partida.</str>
+		<str id="timeBarStyle-name">Estilo de barra de tiempo</str>
+		<str id="timeBarStyle-desc">Elige qué muestra la barra de tiempo durante la partida.</str>
+		<str id="timeBarRemaining">Tiempo restante</str>
+		<str id="timeBarElapsed">Tiempo transcurrido</str>
+		<str id="timeBarSong">Nombre de canción</str>
+		<str id="timeBarMinimal">Mínima, color del oponente</str>
+		<str id="hudZoomEnabled-name">Pulso del HUD</str>
+		<str id="hudZoomEnabled-desc">Añade un pulso suave de zoom al HUD en cada beat.</str>
+		<str id="hudZoomStrength-name">Intensidad del pulso</str>
+		<str id="hudZoomStrength-desc">Ajusta la intensidad del pulso del HUD.</str>
+		<str id="recordReplays-name">Grabar repeticiones</str>
+		<str id="recordReplays-desc">Guarda entradas y tiempos en replays/ al terminar cada canción.</str>
+		<str id="noteSkins-name">NoteSkins y splashes</str>
+		<str id="noteSkins-desc">Elige atlas globales o conserva los predeterminados del mod actual.</str>
+		<str id="noteColors-name">Colores de notas y carril</str>
+		<str id="noteColors-desc">Personaliza el color HSV de las notas del jugador y añade un fondo translúcido al carril.</str>
+		<str id="performance-name">Rendimiento</str>
+		<str id="performance-desc">Caché de texturas, controles de shaders y limpieza de memoria.</str>
+		<group name="Performance" prefix="Performance.">
+			<str id="gpuCaching-name">Caché de texturas GPU</str>
+			<str id="gpuCaching-desc">Mantiene spritesheets cargados en la caché gráfica para reducir pausas al recargar; usa más VRAM.</str>
+			<str id="gpuOnlyBitmaps-name">Sprites solo en VRAM</str>
+			<str id="gpuOnlyBitmaps-desc">Mantiene los datos de imagen en la memoria de video cuando es compatible.</str>
+			<str id="gameplayShaders-name">Shaders de juego</str>
+			<str id="gameplayShaders-desc">Permite shaders durante la partida. Desactivarlos surte efecto en la siguiente canción.</str>
+			<str id="disableShaders-name">Desactivar todos los shaders</str>
+			<str id="disableShaders-desc">Desactiva filtros de cámara y shaders de sprites al iniciar la siguiente canción.</str>
+			<str id="clearMemory-name">Limpiar caché de memoria</str>
+			<str id="clearMemory-desc">Limpia cachés temporales de assets y solicita una recolección completa de memoria.</str>
+		</group>
+		<group name="NoteColors" prefix="NoteColors.">
+			<str id="enabled-name">Activar HSV personalizado</str>
+			<str id="enabled-desc">Aplica los valores HSV a las notas y receptores del jugador.</str>
+			<str id="leftHue-name">Matiz izquierda</str>
+			<str id="downHue-name">Matiz abajo</str>
+			<str id="upHue-name">Matiz arriba</str>
+			<str id="rightHue-name">Matiz derecha</str>
+			<str id="leftSaturation-name">Saturación izquierda</str>
+			<str id="downSaturation-name">Saturación abajo</str>
+			<str id="upSaturation-name">Saturación arriba</str>
+			<str id="rightSaturation-name">Saturación derecha</str>
+			<str id="leftBrightness-name">Brillo izquierda</str>
+			<str id="downBrightness-name">Brillo abajo</str>
+			<str id="upBrightness-name">Brillo arriba</str>
+			<str id="rightBrightness-name">Brillo derecha</str>
+			<str id="hue-desc">Ajusta el matiz de 0 a 360 grados.</str>
+			<str id="saturation-desc">Ajusta la saturación entre 0 y 1.</str>
+			<str id="brightness-desc">Ajusta el brillo entre 0 y 1.</str>
+			<str id="laneUnderlay-name">Opacidad del fondo del carril</str>
+			<str id="laneUnderlay-desc">Ajusta la opacidad del fondo del carril de 0% a 100%.</str>
+		</group>
+		<group name="NoteSkins" prefix="AppearanceOptions.NoteSkins.">
+			<str id="default">Predeterminado</str>
+			<str id="forceNotes-name">Forzar NoteSkin personalizado</str>
+			<str id="forceNotes-desc">Reemplaza las notas de cada mod por el atlas global seleccionado.</str>
+			<str id="noteSkin-name">NoteSkin</str>
+			<str id="noteSkin-desc">Elige un atlas PNG y XML en assets/images/noteskins o skins/noteskins.</str>
+			<str id="forceSplashes-name">Forzar splash personalizado</str>
+			<str id="forceSplashes-desc">Reemplaza los splashes de cada mod por el atlas global seleccionado.</str>
+			<str id="splashSkin-name">Splash</str>
+			<str id="splashSkin-desc">Elige un atlas PNG y XML en assets/images/splashes o skins/splashes.</str>
+			<str id="preview-name">Vista previa animada</str>
+			<str id="preview-desc">Previsualiza las cuatro flechas y el atlas de splash seleccionado.</str>
+			<str id="previewInfo-name">Vista previa de NoteSkin</str>
+			<str id="previewInfo-desc">Las flechas y el splash se animan con el atlas seleccionado.</str>
+			<str id="previewBack-name">Volver</str>
+			<str id="previewBack-desc">Regresa al selector de skins.</str>
+		</group>
 
 		<str id="week6PixelPerfect-name">Efecto Pixel Perfect</str>
 		<str id="week6PixelPerfect-desc">Si está activado, Week 6 tendrá un efecto que alinea todos los píxeles en la pantalla.</str>
@@ -106,6 +178,17 @@
 		<str id="downscroll-desc">Si está activado, las notas iran de arriba hacia abajo, como si estuvieran cayendo.</str>
 
 		<str id="ghostTapping-desc">Si está desactivado, apretar una tecla sin ninguna nota contará como un Combo Break.</str>
+
+		<str id="psychInput-name">Entrada Psych</str>
+		<str id="psychInput-desc">Los juicios Bad y Shit no romperán el combo y soltar un sustain cerca del final completará su cola automáticamente.</str>
+		<str id="releaseGraceMs-name">Margen al soltar sustains</str>
+		<str id="releaseGraceMs-desc">Milisegundos antes de terminar un sustain durante los que soltar la tecla completará la cola restante. Usa 0 para desactivarlo.</str>
+		<str id="botplay-name">Botplay predeterminado</str>
+		<str id="botplay-desc">Juega automáticamente las notas del jugador. También se puede alternar desde la pausa.</str>
+		<str id="practiceMode-name">Modo práctica predeterminado</str>
+		<str id="practiceMode-desc">Evita morir cuando la salud llega a cero. También se puede alternar desde la pausa.</str>
+		<str id="playbackRate-name">Velocidad de reproducción</str>
+		<str id="playbackRate-desc">Ajusta la velocidad predeterminada de 0,5x a 2,0x. Se puede cambiar desde la pausa.</str>
 
 		<str id="naughtyness-name">Guarradas</str>
 		<str id="naughtyness-desc">Si está desactivado, se censurarán las escenas de Week 7.</str>

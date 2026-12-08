@@ -32,6 +32,7 @@ class PauseSubState extends MusicBeatSubstate
 	var menuItems:Array<String>;
 
 	var curSelected:Int = 0;
+	var hasQuickActions:Bool = false;
 
 	var pauseMusic:FlxSound;
 
@@ -47,6 +48,9 @@ class PauseSubState extends MusicBeatSubstate
 
 		parentDisablerExcludeList = excludeList != null ? excludeList : [];
 		menuItems = items != null ? items : Flags.DEFAULT_PAUSE_ITEMS.copy();
+		hasQuickActions = items == null;
+		if (hasQuickActions)
+			menuItems = menuItems.concat(["Toggle Botplay", "Toggle Practice Mode", "Playback Rate", "Skip Time"]);
 		this.selectCall = selectCall;
 	}
 
@@ -120,6 +124,7 @@ class PauseSubState extends MusicBeatSubstate
 			grpMenuShit.add(songText);
 		}
 
+		updateQuickActionLabels();
 		changeSelection();
 
 		camera = new FlxCamera();
@@ -153,6 +158,21 @@ class PauseSubState extends MusicBeatSubstate
 
 		if (controls.ACCEPT)
 			selectOption();
+
+		if (hasQuickActions && (controls.LEFT_P || controls.RIGHT_P)) {
+			var change = controls.RIGHT_P ? 1 : -1;
+			switch (menuItems[curSelected]) {
+				case "Playback Rate":
+					Options.playbackRate = FlxMath.bound(Math.round((Options.playbackRate + change * 0.05) * 100) / 100, 0.5, 2);
+					game.applyPlaybackRate();
+					updateQuickActionLabels();
+				case "Skip Time":
+					var target = FlxMath.bound(Conductor.songPosition + change * 5000, 0, FlxG.sound.music.length);
+					Conductor.songPosition = target;
+					game.resyncVocals();
+					updateQuickActionLabels();
+			}
+		}
 	}
 
 	public function selectOption() {
@@ -163,6 +183,21 @@ class PauseSubState extends MusicBeatSubstate
 
 		switch (event.name)
 		{
+			case "Toggle Botplay":
+				game.setBotplay(!Options.botplay);
+				updateQuickActionLabels();
+			case "Toggle Practice Mode":
+				game.setPracticeMode(!Options.practiceMode);
+				updateQuickActionLabels();
+			case "Playback Rate":
+				Options.playbackRate = FlxMath.bound(Math.round((Options.playbackRate + 0.05) * 100) / 100, 0.5, 2);
+				game.applyPlaybackRate();
+				updateQuickActionLabels();
+			case "Skip Time":
+				var target = FlxMath.bound(Conductor.songPosition + 5000, 0, FlxG.sound.music.length);
+				Conductor.songPosition = target;
+				game.resyncVocals();
+				updateQuickActionLabels();
 			case "Resume":
 				close();
 			case "Restart Song":
@@ -189,6 +224,22 @@ class PauseSubState extends MusicBeatSubstate
 					FlxG.switchState(PlayState.isStoryMode ? new StoryMenuState() : new FreeplayState());
 				}
 
+		}
+	}
+
+	private function updateQuickActionLabels():Void {
+		if (!hasQuickActions || grpMenuShit == null) return;
+
+		for (i => item in menuItems) {
+			var label = switch (item) {
+				case "Toggle Botplay": TU.translate("pause.botplay", [Options.botplay ? "ON" : "OFF"]);
+				case "Toggle Practice Mode": TU.translate("pause.practiceMode", [Options.practiceMode ? "ON" : "OFF"]);
+				case "Playback Rate": TU.translate("pause.playbackRate", [Std.string(Options.playbackRate)]);
+				case "Skip Time": TU.translate("pause.skipTime", [Std.int(Conductor.songPosition / 1000)]);
+				default: null;
+			};
+			if (label != null && grpMenuShit.members[i] != null)
+				grpMenuShit.members[i].text = label;
 		}
 	}
 	override function destroy()

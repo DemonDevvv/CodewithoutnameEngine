@@ -53,7 +53,7 @@ class MainState extends FlxState {
 			return str.substr(prefix.length).ltrim();
 
 		inline function loadLib(path:String, name:String)
-			Paths.assetsTree.addLibrary(ModsFolder.loadModLib(path, name));
+			Paths.assetsTree.addLibrary(ModsFolder.loadModLib(path, false, name));
 
 		var _lowPriorityAddons:Array<AddonInfo> = [];
 		var _highPriorityAddons:Array<AddonInfo> = [];
@@ -109,6 +109,19 @@ class MainState extends FlxState {
 				else _noPriorityAddons.insert(0, data);
 			}
 		}
+
+		inline function sortAddons(list:Array<AddonInfo>):Void {
+			list.sort((a, b) -> {
+				var aIndex = Options.modLoadOrder.indexOf('addon:${a.name}');
+				var bIndex = Options.modLoadOrder.indexOf('addon:${b.name}');
+				if (aIndex < 0) aIndex = Options.modLoadOrder.length;
+				if (bIndex < 0) bIndex = Options.modLoadOrder.length;
+				return bIndex - aIndex;
+			});
+		}
+		sortAddons(_lowPriorityAddons);
+		sortAddons(_noPriorityAddons);
+		sortAddons(_highPriorityAddons);
 		#end
 
 		#if GLOBAL_SCRIPT
@@ -120,12 +133,33 @@ class MainState extends FlxState {
 		for (addon in _lowPriorityAddons)
 			loadLib(addon.path, ltrim(addon.name, "[LOW]"));
 		
-		if (ModsFolder.currentModFolder != null) {
+		if (ModsFolder.currentModFolder != null && (Options.enabledMods == null || Options.enabledMods.contains(ModsFolder.currentModFolder))) {
 			// isCneMod is a guarentee to be a zip mod because we just checked for it, so this will always load as a CompressedLibrary
 			if (isCneMod)
 				loadLib(quick_modsPath + "/cnemod", ModsFolder.currentModFolder);
 			else
 				loadLib(quick_modsPath, ModsFolder.currentModFolder);
+		}
+
+		if (Options.enabledMods != null) {
+			var extraMods = Options.enabledMods.filter(mod -> mod != ModsFolder.currentModFolder);
+			extraMods.sort((a, b) -> {
+				var aIndex = Options.modLoadOrder.indexOf('mod:$a');
+				var bIndex = Options.modLoadOrder.indexOf('mod:$b');
+				if (aIndex < 0) aIndex = Options.modLoadOrder.length;
+				if (bIndex < 0) bIndex = Options.modLoadOrder.length;
+				return bIndex - aIndex;
+			});
+			for (mod in extraMods) {
+				var modPath = ModsFolder.modsPath + mod;
+				var exists = FileSystem.exists(modPath);
+				if (!exists) for (ext in Flags.ALLOWED_ZIP_EXTENSIONS)
+					if (FileSystem.exists('$modPath.$ext')) {
+						exists = true;
+						break;
+					}
+				if (exists) loadLib(modPath, mod);
+			}
 		}
 
 		for (addon in _noPriorityAddons)

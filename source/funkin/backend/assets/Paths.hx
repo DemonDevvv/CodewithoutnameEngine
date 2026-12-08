@@ -14,6 +14,7 @@ import animate.FlxAnimateFrames.FlxAnimateSpritemapCollection;
 
 import funkin.backend.assets.ModsFolder;
 import funkin.backend.scripting.Script;
+import funkin.options.Options;
 
 using StringTools;
 
@@ -24,11 +25,13 @@ class Paths
 	public static var tempFramesCache:Map<String, FlxFramesCollection> = [];
 	static var tempPathsCache:Map<String, Null<String>> = [];
 
+	public static function clearCache():Void {
+		tempFramesCache.clear();
+		tempPathsCache.clear();
+	}
+
 	public static function init() {
-		FlxG.signals.preStateSwitch.add(function() {
-			tempFramesCache.clear();
-			tempPathsCache.clear();
-		});
+		FlxG.signals.preStateSwitch.add(clearCache);
 	}
 
 	static function getExistingPath(path:String, prefix:String, nullFail:Bool):Null<String> {
@@ -416,6 +419,7 @@ class Paths
 
 		var graph:FlxGraphic = FlxG.bitmap.add('$noExt.$ext', Unique, Key);
 		if (graph == null) return null;
+		if (Options.gpuCaching) graph.persist = true;
 
 		if (Assets.exists('$noExt.xml'))
 			return FlxAtlasFrames.fromSparrow(graph, '$noExt.xml');

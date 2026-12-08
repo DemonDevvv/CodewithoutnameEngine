@@ -24,6 +24,7 @@ class MainMenuState extends MusicBeatState
 	var magenta:FlxSprite;
 	var camFollow:FlxObject;
 	var versionText:FunkinText;
+	var modsMenuButton:FunkinText;
 
 	var devModeWarning:FunkinText;
 
@@ -86,6 +87,11 @@ class MainMenuState extends MusicBeatState
 		versionText.scrollFactor.set();
 		add(versionText);
 
+		modsMenuButton = new FunkinText(FlxG.width - 220, FlxG.height - 38, 210, "Mods & Addons  [M]", 18);
+		modsMenuButton.alignment = RIGHT;
+		modsMenuButton.scrollFactor.set();
+		add(modsMenuButton);
+
 		changeItem();
 
 		devModeWarning = new FunkinText(0, FlxG.height - 50, 1280, "You have to enable DEVELOPER MODE in the miscellaneous settings!", 24);
@@ -141,6 +147,10 @@ class MainMenuState extends MusicBeatState
 
 			if (controls.BACK)
 				FlxG.switchState(new TitleState());
+			if (FlxG.keys.justPressed.M || (FlxG.mouse.justPressed && FlxG.mouse.overlaps(modsMenuButton))) {
+				selectedSomethin = true;
+				FlxG.switchState(new ModsMenuState());
+			}
 
 			#if MOD_SUPPORT
 			if (controls.SWITCHMOD || (FlxG.mouse.justPressed && versionText != null && FlxG.mouse.overlaps(versionText))) {
