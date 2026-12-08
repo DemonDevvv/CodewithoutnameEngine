@@ -1,6 +1,6 @@
 # Friday Night Funkin' - Codewithoutname Engine
 
-**Codewithoutname Engine** is a custom sub-engine fork of **[Codename Engine](https://github.com)** built for PC, focused on adding Quality-of-Life improvements, customizable input forgiveness, built-in mod management, and visual enhancements while keeping **100% compatibility** with existing Codename Engine mods and HScript addons.
+**Codewithoutname Engine** is a custom sub-engine fork of **[Codename Engine](https://github.com/CodenameCrew/CodenameEngine)** built for PC, focused on adding Quality-of-Life improvements, customizable input forgiveness, built-in mod management, and visual enhancements while keeping **100% compatibility** with existing Codename Engine mods and HScript addons.
 
 ## ✨ What's New in Codewithoutname Engine
 
