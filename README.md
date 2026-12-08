@@ -19,10 +19,6 @@
 
 ## 📜 Usage & Credits
 
-
-
-## 📜 Usage & Credits
-
 This project is a **sub-engine derived from [Codename Engine](https://github.com)** by **CodenameCrew**. All original credits and the in-game GitHub contributors menu remain intact.
 
 * **Codewithoutname Engine Fork & Additions:** [DemonDevv]
