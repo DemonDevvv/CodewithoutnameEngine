@@ -150,14 +150,27 @@
 			<str id="noteSkin-desc">Select a matching PNG and XML atlas from assets/images/noteskins or skins/noteskins.</str>
 			<str id="forceSplashes-name">Force Custom Splash</str>
 			<str id="forceSplashes-desc">Replace per-mod splash graphics with your selected global atlas.</str>
-			<str id="splashSkin-name">Splash</str>
+			<str id="splashSkin-name">Note Splash</str>
 			<str id="splashSkin-desc">Select a matching PNG and XML atlas from assets/images/splashes or skins/splashes.</str>
-			<str id="preview-name">Animated Preview</str>
-			<str id="preview-desc">Preview the selected four-arrow NoteSkin and splash atlas.</str>
+			<str id="left-name">Left</str>
+			<str id="down-name">Down</str>
+			<str id="up-name">Up</str>
+			<str id="right-name">Right</str>
+			<str id="direction-desc">Choose the direction shown in the live preview.</str>
+			<str id="previewMode-name">Preview</str>
+			<str id="previewMode-desc">Choose a note, sustain piece, or animated splash.</str>
+			<str id="mode-note">Note</str>
+			<str id="mode-sustain">Sustain</str>
+			<str id="mode-splash">Note Splash</str>
+			<str id="preview-name">Replay Preview</str>
+			<str id="preview-desc">Show and replay the selected Note Splash animation.</str>
 			<str id="previewInfo-name">NoteSkin Preview</str>
 			<str id="previewInfo-desc">The arrows and splash animate using the selected atlas.</str>
 			<str id="previewBack-name">Back</str>
 			<str id="previewBack-desc">Return to the skin selector.</str>
+			<str id="reset-name">Reset Selection</str>
+			<str id="reset-desc">Return the direction, preview mode, and both selectors to their defaults.</str>
+			<str id="shortcuts">R: reset  |  M: mode  |  Space: replay</str>
 		</group>
 
 		<str id="week6PixelPerfect-name">Pixel Perfect Effect</str>

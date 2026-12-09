@@ -141,14 +141,27 @@
 			<str id="noteSkin-desc">Elige un atlas PNG y XML en assets/images/noteskins o skins/noteskins.</str>
 			<str id="forceSplashes-name">Forzar splash personalizado</str>
 			<str id="forceSplashes-desc">Reemplaza los splashes de cada mod por el atlas global seleccionado.</str>
-			<str id="splashSkin-name">Splash</str>
+			<str id="splashSkin-name">Note Splash</str>
 			<str id="splashSkin-desc">Elige un atlas PNG y XML en assets/images/splashes o skins/splashes.</str>
-			<str id="preview-name">Vista previa animada</str>
-			<str id="preview-desc">Previsualiza las cuatro flechas y el atlas de splash seleccionado.</str>
+			<str id="left-name">Izquierda</str>
+			<str id="down-name">Abajo</str>
+			<str id="up-name">Arriba</str>
+			<str id="right-name">Derecha</str>
+			<str id="direction-desc">Elige la dirección que aparece en la vista previa.</str>
+			<str id="previewMode-name">Vista previa</str>
+			<str id="previewMode-desc">Elige una nota, una cola o la animación Note Splash.</str>
+			<str id="mode-note">Nota</str>
+			<str id="mode-sustain">Cola</str>
+			<str id="mode-splash">Note Splash</str>
+			<str id="preview-name">Reproducir vista previa</str>
+			<str id="preview-desc">Muestra y reproduce la animación Note Splash seleccionada.</str>
 			<str id="previewInfo-name">Vista previa de NoteSkin</str>
 			<str id="previewInfo-desc">Las flechas y el splash se animan con el atlas seleccionado.</str>
 			<str id="previewBack-name">Volver</str>
 			<str id="previewBack-desc">Regresa al selector de skins.</str>
+			<str id="reset-name">Restablecer selección</str>
+			<str id="reset-desc">Restablece dirección, modo de vista y ambos selectores.</str>
+			<str id="shortcuts">R: restablecer  |  M: modo  |  Espacio: reproducir</str>
 		</group>
 
 		<str id="week6PixelPerfect-name">Efecto Pixel Perfect</str>
